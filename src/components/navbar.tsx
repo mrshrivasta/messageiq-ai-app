@@ -9,11 +9,12 @@ import { useTheme } from "@/components/theme-provider";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/demo", label: "Demo" },
-  { href: "/features", label: "Features" },
-  { href: "/how-it-works", label: "How It Works" },
+  { href: "/compare", label: "Compare" },
+  { href: "/pricing", label: "Pricing" },
 ];
 
 const moreLinks = [
+  { href: "/history", label: "History" },
   { href: "/use-cases", label: "Use Cases" },
   { href: "/examples", label: "Examples" },
   { href: "/faq", label: "FAQ" },

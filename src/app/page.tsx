@@ -1,24 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { 
   Zap, 
   Shield, 
   Sparkles, 
   MessageSquare, 
   ArrowRight,
-  CheckCircle,
-  Users,
-  Globe,
   Star,
   ShieldCheck,
-  Activity
+  Activity,
+  Globe,
+  TrendingUp,
+  FileText,
+  Users,
+  Tag,
+  Brain
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { useRef } from "react";
 
 const features = [
   {
@@ -42,6 +44,27 @@ const features = [
     color: "text-red-500",
     bg: "bg-red-50 dark:bg-red-950/30"
   },
+  {
+    icon: TrendingUp,
+    title: "Sentiment Score",
+    description: "Get a precise sentiment score from -100 to +100 with emotional context.",
+    color: "text-green-500",
+    bg: "bg-green-50 dark:bg-green-950/30"
+  },
+  {
+    icon: Globe,
+    title: "Language Detection",
+    description: "Automatically detect the language of your message with high accuracy.",
+    color: "text-cyan-500",
+    bg: "bg-cyan-50 dark:bg-cyan-950/30"
+  },
+  {
+    icon: Brain,
+    title: "Smart Rewrites",
+    description: "Get 5 AI-generated rewrites in different tones: professional, friendly, and more.",
+    color: "text-purple-500",
+    bg: "bg-purple-50 dark:bg-purple-950/30"
+  },
 ];
 
 const stats = [
@@ -51,25 +74,21 @@ const stats = [
   { value: "4.9/5", label: "User Rating", icon: Star },
 ];
 
+const additionalFeatures = [
+  { icon: Tag, label: "Keyword Extraction" },
+  { icon: Users, label: "Named Entity Recognition" },
+  { icon: FileText, label: "Text Summarization" },
+  { icon: Shield, label: "Risky Words Highlight" },
+];
+
 export default function HomePage() {
-  const containerRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end start"]
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-
   return (
     <div className="bg-[#fafafa] dark:bg-zinc-950 selection:bg-indigo-100 selection:text-indigo-700">
-      {/* Abstract Background Pattern */}
       <div className="fixed inset-0 z-0 opacity-[0.03] pointer-events-none overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, #4f46e5 1px, transparent 0)', backgroundSize: '40px 40px' }}></div>
       </div>
 
-      <section ref={containerRef} className="relative pt-24 pb-32 px-4 overflow-hidden">
-        {/* Animated Orbs */}
+      <section className="relative pt-24 pb-32 px-4 overflow-hidden">
         <motion.div 
           animate={{ scale: [1, 1.2, 1], x: [0, 50, 0], y: [0, -30, 0] }}
           transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
@@ -174,28 +193,78 @@ export default function HomePage() {
             </motion.p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((feature, index) => (
               <motion.div
                 key={feature.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
               >
                 <Card className="h-full border-slate-200/60 dark:border-zinc-800/60 bg-white dark:bg-zinc-900 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 rounded-3xl overflow-hidden group">
-                  <CardContent className="p-10">
-                    <div className={`w-16 h-16 rounded-2xl ${feature.bg} flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500`}>
-                      <feature.icon className={`w-8 h-8 ${feature.color}`} />
+                  <CardContent className="p-8">
+                    <div className={`w-14 h-14 rounded-2xl ${feature.bg} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500`}>
+                      <feature.icon className={`w-7 h-7 ${feature.color}`} />
                     </div>
-                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">
                       {feature.title}
                     </h3>
-                    <p className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
                       {feature.description}
                     </p>
                   </CardContent>
                 </Card>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-16 text-center"
+          >
+            <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 uppercase tracking-widest font-medium">Plus More Features</p>
+            <div className="flex flex-wrap justify-center gap-4">
+              {additionalFeatures.map((feat) => (
+                <Badge key={feat.label} variant="outline" className="px-4 py-2 text-sm bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800">
+                  <feat.icon className="w-4 h-4 mr-2 text-indigo-600" />
+                  {feat.label}
+                </Badge>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="py-20 px-4 bg-white dark:bg-zinc-900 border-y border-slate-200 dark:border-zinc-800">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">
+              How It Works
+            </h2>
+            <p className="text-slate-600 dark:text-slate-400">
+              Three simple steps to better communication
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { step: "01", title: "Paste Your Message", desc: "Enter any text you want to analyze" },
+              { step: "02", title: "AI Analysis", desc: "Our AI evaluates tone, sentiment, and risks" },
+              { step: "03", title: "Get Results", desc: "Review insights and improved versions" },
+            ].map((item, i) => (
+              <motion.div
+                key={item.step}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.15 }}
+                className="text-center"
+              >
+                <div className="text-6xl font-black text-indigo-100 dark:text-indigo-950 mb-4">{item.step}</div>
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">{item.title}</h3>
+                <p className="text-slate-600 dark:text-slate-400">{item.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -210,7 +279,6 @@ export default function HomePage() {
           transition={{ duration: 0.8 }}
           className="max-w-5xl mx-auto rounded-[3rem] bg-indigo-600 p-16 md:p-24 text-center relative overflow-hidden shadow-2xl shadow-indigo-300 dark:shadow-none"
         >
-          {/* Abstract background shapes for CTA */}
           <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-96 h-96 bg-indigo-900/20 rounded-full blur-3xl pointer-events-none" />
           
@@ -234,23 +302,6 @@ export default function HomePage() {
           </div>
         </motion.div>
       </section>
-
-      <footer className="py-20 px-4 border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">M</div>
-            <span className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">MessageIQ</span>
-          </div>
-          <div className="text-slate-500 dark:text-slate-400 text-sm">
-            © 2025 MessageIQ AI. All rights reserved.
-          </div>
-          <div className="flex gap-8 text-sm font-medium text-slate-600 dark:text-slate-400">
-            <Link href="/privacy" className="hover:text-indigo-600 transition-colors">Privacy</Link>
-            <Link href="/terms" className="hover:text-indigo-600 transition-colors">Terms</Link>
-            <Link href="/contact" className="hover:text-indigo-600 transition-colors">Contact</Link>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
