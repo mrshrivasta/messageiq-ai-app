@@ -1,0 +1,229 @@
+MEETING FOLLOW-UP TEMPLATES
+============================
+
+Template 1: General Meeting Follow-Up
+-------------------------------------
+Subject: Follow-Up: [Meeting Topic] - [Date]
+
+Hi [Name/Team],
+
+Thank you for taking the time to meet today. I wanted to send a quick follow-up to summarize our discussion.
+
+Key Points Discussed:
+- [Point 1]
+- [Point 2]
+- [Point 3]
+
+Action Items:
+- [Person A]: [Task] - Due: [Date]
+- [Person B]: [Task] - Due: [Date]
+- [Person C]: [Task] - Due: [Date]
+
+Next Steps:
+[Outline the next steps or schedule for follow-up meeting]
+
+Please let me know if I missed anything or if you have any questions.
+
+Best regards,
+[Your Name]
+
+
+Template 2: Sales Meeting Follow-Up
+-----------------------------------
+Subject: Great Connecting Today - Next Steps
+
+Dear [Prospect Name],
+
+Thank you for meeting with me today to discuss [product/service]. I really enjoyed learning about [their company/needs] and how we might be able to help.
+
+As discussed, here's a summary of how [Your Company/Product] can address your needs:
+
+- [Benefit 1 aligned with their need]
+- [Benefit 2 aligned with their need]
+- [Benefit 3 aligned with their need]
+
+I've attached [proposal/brochure/pricing] for your review.
+
+I'd love to schedule a follow-up call to answer any questions and discuss next steps. Would [Date/Time Option 1] or [Date/Time Option 2] work for you?
+
+Looking forward to hearing from you.
+
+Best regards,
+[Your Name]
+[Your Title]
+[Phone Number]
+
+
+Template 3: Interview Follow-Up
+-------------------------------
+Subject: Thank You for the Opportunity - [Position] Interview
+
+Dear [Interviewer Name],
+
+Thank you for taking the time to meet with me today regarding the [Position] role at [Company Name].
+
+I thoroughly enjoyed our conversation about [specific topic discussed]. The role sounds like an excellent fit for my skills in [relevant skill 1] and [relevant skill 2], and I'm even more excited about the possibility of joining your team.
+
+I was particularly impressed by [something specific about the company/team/culture discussed].
+
+Please don't hesitate to reach out if you need any additional information from me. I look forward to hearing about the next steps.
+
+Thank you again for this opportunity.
+
+Best regards,
+[Your Name]
+[Phone Number]
+[LinkedIn Profile - optional]
+
+
+Template 4: Team Meeting Recap
+------------------------------
+Subject: Team Meeting Recap - [Date]
+
+Hi Team,
+
+Thanks everyone for attending today's meeting. Here's a quick recap:
+
+AGENDA ITEMS COVERED:
+1. [Topic 1]
+   - [Key decisions/discussions]
+   
+2. [Topic 2]
+   - [Key decisions/discussions]
+
+3. [Topic 3]
+   - [Key decisions/discussions]
+
+ACTION ITEMS:
+| Owner | Task | Due Date |
+|-------|------|----------|
+| [Name] | [Task] | [Date] |
+| [Name] | [Task] | [Date] |
+| [Name] | [Task] | [Date] |
+
+NEXT MEETING: [Date and Time]
+AGENDA FOR NEXT MEETING: [Brief preview]
+
+Let me know if you have any questions or additions.
+
+Best,
+[Your Name]
+
+
+Template 5: Client Meeting Follow-Up
+------------------------------------
+Subject: Thank You for Your Time - Meeting Summary
+
+Dear [Client Name],
+
+Thank you for meeting with us today. We truly value your partnership and appreciate the opportunity to discuss [project/topic].
+
+Meeting Summary:
+- [Key point 1]
+- [Key point 2]
+- [Key point 3]
+
+Agreed Upon Next Steps:
+1. [Your Company] will [action] by [date]
+2. [Client] will [action] by [date]
+3. [Joint action or milestone]
+
+Attached you'll find [any relevant documents discussed].
+
+Please don't hesitate to reach out if you have any questions before our next touchpoint. We're committed to [goal/delivering value].
+
+Best regards,
+[Your Name]
+[Your Title]
+
+
+Template 6: Networking Event Follow-Up
+--------------------------------------
+Subject: Great Meeting You at [Event Name]!
+
+Hi [Name],
+
+It was a pleasure meeting you at [Event Name] yesterday! I really enjoyed our conversation about [topic discussed].
+
+As I mentioned, I'm currently [working on/interested in/exploring] [relevant topic], and I think there could be some great opportunities to [collaborate/share insights/connect further].
+
+I'd love to continue our conversation over coffee or a quick call. Would you be available [suggest a date/time]?
+
+In the meantime, feel free to connect with me on LinkedIn: [Your LinkedIn URL]
+
+Looking forward to staying in touch!
+
+Best regards,
+[Your Name]
+
+
+Template 7: Project Kickoff Meeting Follow-Up
+---------------------------------------------
+Subject: Project Kickoff Summary - [Project Name]
+
+Hi Team,
+
+Thank you all for a great kickoff meeting for [Project Name]! Here's a summary to keep everyone aligned.
+
+PROJECT OVERVIEW:
+- Objective: [Brief objective]
+- Timeline: [Start Date] to [End Date]
+- Budget: [If applicable]
+
+KEY STAKEHOLDERS:
+- Project Lead: [Name]
+- Team Members: [Names]
+- Client Contact: [Name]
+
+MILESTONES:
+1. [Milestone 1] - [Date]
+2. [Milestone 2] - [Date]
+3. [Milestone 3] - [Date]
+
+IMMEDIATE ACTION ITEMS:
+- [Person]: [Task] - [Due Date]
+- [Person]: [Task] - [Due Date]
+
+NEXT MEETING: [Date/Time]
+
+Please review and let me know if anything needs to be adjusted.
+
+Best regards,
+[Your Name]
+Project Manager
+
+
+Template 8: One-on-One Follow-Up
+--------------------------------
+Subject: Our 1:1 Discussion - [Date]
+
+Hi [Name],
+
+Thank you for our conversation today. I always appreciate the opportunity to connect and discuss your progress.
+
+Summary of Discussion:
+- [Topic 1]
+- [Topic 2]
+- Feedback: [Any feedback provided]
+
+Your Goals:
+- Short-term: [Goal]
+- Long-term: [Goal]
+
+My Action Items:
+- [What you committed to do]
+
+Your Action Items:
+- [What they committed to do]
+
+Our next 1:1 is scheduled for [Date]. Feel free to add any items you'd like to discuss to the agenda beforehand.
+
+I'm here if you need anything before then!
+
+Best,
+[Your Name]
+
+
+============================
+Created by MessageIQ AI
+For more communication tips, visit our website.

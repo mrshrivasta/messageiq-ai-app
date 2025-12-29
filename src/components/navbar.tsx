@@ -17,6 +17,7 @@ const navLinks = [
 const moreLinks = [
   { href: "/templates", label: "Templates" },
   { href: "/history", label: "History" },
+  { href: "/resources", label: "Resources" },
   { href: "/pricing", label: "Pricing" },
   { href: "/use-cases", label: "Use Cases" },
   { href: "/examples", label: "Examples" },

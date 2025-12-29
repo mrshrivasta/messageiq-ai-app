@@ -1,0 +1,95 @@
+%PDF-1.4
+1 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Kids [3 0 R]
+/Count 1
+>>
+endobj
+3 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/MediaBox [0 0 612 792]
+/Contents 4 0 R
+/Resources <<
+/Font <<
+/F1 5 0 R
+>>
+>>
+>>
+endobj
+4 0 obj
+<<
+/Length 600
+>>
+stream
+BT
+/F1 24 Tf
+50 700 Td
+(Tone Analysis Deep Dive) Tj
+/F1 14 Tf
+0 -40 Td
+(Understanding How Tone Detection Works) Tj
+0 -30 Td
+(MessageIQ AI uses advanced NLP to analyze emotional undertones.) Tj
+0 -30 Td
+(Tone Categories:) Tj
+0 -20 Td
+(- Professional: Formal business communication) Tj
+0 -20 Td
+(- Friendly: Warm and approachable) Tj
+0 -20 Td
+(- Assertive: Confident and direct) Tj
+0 -20 Td
+(- Empathetic: Understanding and supportive) Tj
+0 -20 Td
+(- Urgent: Time-sensitive messaging) Tj
+0 -30 Td
+(Sentiment Scoring:) Tj
+0 -20 Td
+(Scores range from -100 to +100) Tj
+0 -20 Td
+(-100 to -50: Negative sentiment) Tj
+0 -20 Td
+(-50 to +50: Neutral sentiment) Tj
+0 -20 Td
+(+50 to +100: Positive sentiment) Tj
+0 -30 Td
+(Best Practices:) Tj
+0 -20 Td
+(- Review tone before sending important messages) Tj
+0 -20 Td
+(- Use rewrites to adjust communication style) Tj
+ET
+endstream
+endobj
+5 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000266 00000 n 
+0000000918 00000 n 
+trailer
+<<
+/Size 6
+/Root 1 0 R
+>>
+startxref
+995
+%%EOF

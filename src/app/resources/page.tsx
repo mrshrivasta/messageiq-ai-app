@@ -9,27 +9,72 @@ const resources = [
     category: "Guides",
     icon: BookOpen,
     items: [
-      { title: "Getting Started Guide", description: "Learn the basics of MessageIQ AI", type: "PDF" },
-      { title: "Tone Analysis Deep Dive", description: "Understanding how tone detection works", type: "PDF" },
-      { title: "Best Practices for Email", description: "Professional email communication tips", type: "PDF" },
+      { 
+        title: "Getting Started Guide", 
+        description: "Learn the basics of MessageIQ AI", 
+        type: "PDF",
+        downloadUrl: "/downloads/guides/getting-started-guide.pdf"
+      },
+      { 
+        title: "Tone Analysis Deep Dive", 
+        description: "Understanding how tone detection works", 
+        type: "PDF",
+        downloadUrl: "/downloads/guides/tone-analysis-deep-dive.pdf"
+      },
+      { 
+        title: "Best Practices for Email", 
+        description: "Professional email communication tips", 
+        type: "PDF",
+        downloadUrl: "/downloads/guides/best-practices-email.pdf"
+      },
     ],
   },
   {
     category: "Templates",
     icon: FileText,
     items: [
-      { title: "Professional Email Templates", description: "10 templates for common business scenarios", type: "ZIP" },
-      { title: "Customer Service Scripts", description: "Response templates for support teams", type: "ZIP" },
-      { title: "Meeting Follow-up Templates", description: "Effective post-meeting communication", type: "ZIP" },
+      { 
+        title: "Professional Email Templates", 
+        description: "10 templates for common business scenarios", 
+        type: "TXT",
+        downloadUrl: "/downloads/templates/professional-email-templates.txt"
+      },
+      { 
+        title: "Customer Service Scripts", 
+        description: "Response templates for support teams", 
+        type: "TXT",
+        downloadUrl: "/downloads/templates/customer-service-scripts.txt"
+      },
+      { 
+        title: "Meeting Follow-up Templates", 
+        description: "Effective post-meeting communication", 
+        type: "TXT",
+        downloadUrl: "/downloads/templates/meeting-followup-templates.txt"
+      },
     ],
   },
   {
     category: "Videos",
     icon: Video,
     items: [
-      { title: "Product Tour", description: "5-minute overview of all features", type: "Video" },
-      { title: "Tone Analysis Tutorial", description: "How to interpret analysis results", type: "Video" },
-      { title: "Smart Rewrites Demo", description: "Using AI-generated alternatives", type: "Video" },
+      { 
+        title: "Product Tour", 
+        description: "5-minute overview of all features", 
+        type: "Video",
+        videoUrl: "/demo"
+      },
+      { 
+        title: "Tone Analysis Tutorial", 
+        description: "How to interpret analysis results", 
+        type: "Video",
+        videoUrl: "/how-it-works"
+      },
+      { 
+        title: "Smart Rewrites Demo", 
+        description: "Using AI-generated alternatives", 
+        type: "Video",
+        videoUrl: "/features"
+      },
     ],
   },
 ];
@@ -73,19 +118,21 @@ export default function ResourcesPage() {
                       <p className="text-sm text-slate-600 dark:text-slate-400 mb-4">
                         {item.description}
                       </p>
-                      <Button variant="outline" size="sm" className="w-full">
-                        {item.type === "Video" ? (
-                          <>
+                      {item.type === "Video" ? (
+                        <Link href={item.videoUrl || "#"}>
+                          <Button variant="outline" size="sm" className="w-full">
                             <ExternalLink className="w-4 h-4 mr-2" />
                             Watch
-                          </>
-                        ) : (
-                          <>
+                          </Button>
+                        </Link>
+                      ) : (
+                        <a href={item.downloadUrl} download>
+                          <Button variant="outline" size="sm" className="w-full">
                             <Download className="w-4 h-4 mr-2" />
                             Download
-                          </>
-                        )}
-                      </Button>
+                          </Button>
+                        </a>
+                      )}
                     </CardContent>
                   </Card>
                 ))}
