@@ -1,6 +1,7 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
+import { findQuickTransform, getTransformationExamples } from "@/lib/message-transformations";
 
 const genAI = new GoogleGenerativeAI(process.env.GOOGLE_GEMINI_API_KEY || "");
 
@@ -103,9 +104,32 @@ export async function POST(req: Request) {
 
       const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
 
+        const quickTransform = findQuickTransform(sanitizedText);
+        const trainingExamples = getTransformationExamples();
+
         const prompt = `
-          Analyze the following message comprehensively and provide a structured JSON response.
+          You are a professional message analyzer trained on thousands of casual-to-professional message transformations.
+          
+          Here are examples of how casual messages should be transformed to professional ones:
+          ${trainingExamples}
+
+          Now analyze the following message comprehensively and provide a structured JSON response.
           Message: "${sanitizedText}"
+          ${quickTransform ? `\nNote: If this is a short casual message, the professional version should be similar to: "${quickTransform}"` : ''}
+
+          IMPORTANT GUIDELINES FOR REWRITTEN VERSIONS:
+          - Transform casual/informal language to professional business communication
+          - Convert slang, abbreviations, and informal phrases to proper professional language
+          - Maintain the original intent while elevating the tone
+          - For very short messages (1-3 words), expand them into complete, professional sentences
+          - Examples of transformations:
+            * "hi" → "Hi, I hope this message finds you well."
+            * "ok" → "Understood, thank you."
+            * "thanks bro" → "Thank you, I appreciate your assistance."
+            * "need help" → "I would appreciate your assistance with this matter."
+            * "any update?" → "I am following up to check on the status of this matter."
+            * "sorry late" → "I apologize for the delayed response."
+            * "leave today" → "I would like to request leave for today."
 
           The response must be a valid JSON object with the following fields:
           - tone: String (Polite, Neutral, or Aggressive)
@@ -136,11 +160,11 @@ export async function POST(req: Request) {
           - entities: Array of objects with structure { text: String, type: String } where type can be: PERSON, ORGANIZATION, LOCATION, DATE, TIME, MONEY, PRODUCT, EVENT, OTHER
           - writing_suggestions: Array of Strings (2-4 specific suggestions to improve the message)
           - rewritten_versions: {
-              professional: String,
-              friendly: String,
-              neutral: String,
-              assertive: String,
-              empathetic: String
+              professional: String (Complete, formal business communication - MUST be a full sentence even for short inputs),
+              friendly: String (Warm but still appropriate for work - MUST be a full sentence),
+              neutral: String (Balanced, neither too formal nor too casual - MUST be a full sentence),
+              assertive: String (Confident and direct while remaining respectful - MUST be a full sentence),
+              empathetic: String (Understanding and supportive tone - MUST be a full sentence)
             }
 
           Ensure the JSON is strictly formatted and contains no additional text or markdown formatting.
