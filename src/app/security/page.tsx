@@ -1,5 +1,6 @@
-import { Shield, Lock, Eye, Server, CheckCircle } from "lucide-react";
+import { Shield, Lock, Eye, Server, CheckCircle, Clock, FileText, Zap } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 const securityFeatures = [
   {
@@ -21,6 +22,33 @@ const securityFeatures = [
     icon: Shield,
     title: "API Key Protection",
     description: "All API keys and credentials are stored as encrypted environment variables, never exposed in client-side code.",
+  },
+];
+
+const backendFeatures = [
+  {
+    icon: Clock,
+    title: "Rate Limiting",
+    description: "20 requests per minute per IP address to prevent abuse and ensure fair usage for all users.",
+    badge: "Active",
+  },
+  {
+    icon: FileText,
+    title: "Input Validation & Sanitization",
+    description: "All user inputs are validated for type, length (max 5000 chars), and sanitized to remove HTML/script tags.",
+    badge: "Active",
+  },
+  {
+    icon: Zap,
+    title: "Security Headers",
+    description: "X-Content-Type-Options, X-Frame-Options, and X-XSS-Protection headers on all API responses.",
+    badge: "Active",
+  },
+  {
+    icon: Shield,
+    title: "Error Handling",
+    description: "Secure error handling that never exposes internal system details or stack traces to clients.",
+    badge: "Active",
   },
 ];
 
@@ -68,6 +96,36 @@ export default function SecurityPage() {
             </Card>
           ))}
         </div>
+
+        <Card className="border-slate-200 dark:border-zinc-800 mb-12">
+          <CardContent className="p-8">
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">
+              Backend Security Features
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {backendFeatures.map((feature) => (
+                <div key={feature.title} className="flex gap-4">
+                  <div className="w-10 h-10 rounded-lg bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center shrink-0">
+                    <feature.icon className="w-5 h-5 text-indigo-600" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <h3 className="font-semibold text-slate-900 dark:text-white">
+                        {feature.title}
+                      </h3>
+                      <Badge className="bg-green-100 text-green-700 border-none text-xs">
+                        {feature.badge}
+                      </Badge>
+                    </div>
+                    <p className="text-sm text-slate-600 dark:text-slate-400">
+                      {feature.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
 
         <Card className="border-slate-200 dark:border-zinc-800 mb-12">
           <CardContent className="p-8">

@@ -1,21 +1,107 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { NextResponse } from "next/server";
+import { headers } from "next/headers";
 
 const genAI = new GoogleGenerativeAI(process.env.GOOGLE_GEMINI_API_KEY || "");
 
+const RATE_LIMIT_WINDOW = 60 * 1000;
+const MAX_REQUESTS_PER_WINDOW = 20;
+const MAX_TEXT_LENGTH = 5000;
+const MIN_TEXT_LENGTH = 1;
+
+const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
+
+function getClientIP(headersList: Headers): string {
+  const forwardedFor = headersList.get("x-forwarded-for");
+  if (forwardedFor) {
+    return forwardedFor.split(",")[0].trim();
+  }
+  const realIP = headersList.get("x-real-ip");
+  if (realIP) {
+    return realIP;
+  }
+  return "unknown";
+}
+
+function checkRateLimit(ip: string): { allowed: boolean; remaining: number; resetIn: number } {
+  const now = Date.now();
+  const record = rateLimitMap.get(ip);
+
+  if (!record || now > record.resetTime) {
+    rateLimitMap.set(ip, { count: 1, resetTime: now + RATE_LIMIT_WINDOW });
+    return { allowed: true, remaining: MAX_REQUESTS_PER_WINDOW - 1, resetIn: RATE_LIMIT_WINDOW };
+  }
+
+  if (record.count >= MAX_REQUESTS_PER_WINDOW) {
+    return { allowed: false, remaining: 0, resetIn: record.resetTime - now };
+  }
+
+  record.count++;
+  return { allowed: true, remaining: MAX_REQUESTS_PER_WINDOW - record.count, resetIn: record.resetTime - now };
+}
+
+function sanitizeInput(text: string): string {
+  return text
+    .replace(/<[^>]*>/g, "")
+    .replace(/[<>]/g, "")
+    .trim();
+}
+
+function validateInput(text: unknown): { valid: boolean; error?: string } {
+  if (typeof text !== "string") {
+    return { valid: false, error: "Text must be a string" };
+  }
+  if (text.length < MIN_TEXT_LENGTH) {
+    return { valid: false, error: "Text is required" };
+  }
+  if (text.length > MAX_TEXT_LENGTH) {
+    return { valid: false, error: `Text exceeds maximum length of ${MAX_TEXT_LENGTH} characters` };
+  }
+  return { valid: true };
+}
+
 export async function POST(req: Request) {
   try {
-    const { text } = await req.json();
+    const headersList = await headers();
+    const clientIP = getClientIP(headersList);
 
-    if (!text) {
-      return NextResponse.json({ error: "Text is required" }, { status: 400 });
+    const rateLimit = checkRateLimit(clientIP);
+    if (!rateLimit.allowed) {
+      return NextResponse.json(
+        { error: "Rate limit exceeded. Please try again later." },
+        { 
+          status: 429,
+          headers: {
+            "X-RateLimit-Limit": MAX_REQUESTS_PER_WINDOW.toString(),
+            "X-RateLimit-Remaining": "0",
+            "X-RateLimit-Reset": Math.ceil(rateLimit.resetIn / 1000).toString(),
+            "Retry-After": Math.ceil(rateLimit.resetIn / 1000).toString(),
+          }
+        }
+      );
     }
+
+    let body;
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+    }
+
+    const { text } = body;
+
+    const validation = validateInput(text);
+    if (!validation.valid) {
+      return NextResponse.json({ error: validation.error }, { status: 400 });
+    }
+
+    const sanitizedText = sanitizeInput(text);
 
     const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 
     const prompt = `
       Analyze the following message and provide a structured JSON response.
-      Message: "${text}"
+      Message: "${sanitizedText}"
 
       The response must be a valid JSON object with the following fields:
       - tone: String (Polite, Neutral, or Aggressive)
@@ -44,9 +130,17 @@ export async function POST(req: Request) {
     
     const analysis = JSON.parse(cleanJson);
 
-    return NextResponse.json(analysis);
+    return NextResponse.json(analysis, {
+      headers: {
+        "X-RateLimit-Limit": MAX_REQUESTS_PER_WINDOW.toString(),
+        "X-RateLimit-Remaining": rateLimit.remaining.toString(),
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "X-XSS-Protection": "1; mode=block",
+      }
+    });
   } catch (error) {
-    console.error("Gemini Analysis Error:", error);
+    console.error("Analysis Error:", error instanceof Error ? error.message : "Unknown error");
     return NextResponse.json(
       { error: "Failed to analyze message. Please try again." },
       { status: 500 }
