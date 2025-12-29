@@ -4,13 +4,15 @@ import { Zap } from "lucide-react";
 const footerLinks = {
   Product: [
     { href: "/demo", label: "Demo" },
+    { href: "/bulk", label: "Bulk Analysis" },
+    { href: "/composer", label: "Email Composer" },
     { href: "/compare", label: "Compare" },
+    { href: "/templates", label: "Templates" },
     { href: "/history", label: "History" },
-    { href: "/pricing", label: "Pricing" },
-    { href: "/features", label: "Features" },
   ],
   Company: [
     { href: "/about", label: "About" },
+    { href: "/pricing", label: "Pricing" },
     { href: "/roadmap", label: "Roadmap" },
     { href: "/changelog", label: "Changelog" },
     { href: "/testimonials", label: "Testimonials" },
@@ -20,12 +22,13 @@ const footerLinks = {
     { href: "/faq", label: "FAQ" },
     { href: "/help", label: "Help Center" },
     { href: "/contact", label: "Contact" },
-    { href: "/resources", label: "Resources" },
-    { href: "/community", label: "Community" },
+    { href: "/use-cases", label: "Use Cases" },
+    { href: "/examples", label: "Examples" },
   ],
   Developers: [
     { href: "/developers", label: "Meet the Developer" },
     { href: "/api-info", label: "API Info" },
+    { href: "/features", label: "Features" },
     { href: "/architecture", label: "Architecture" },
     { href: "/security", label: "Security" },
   ],

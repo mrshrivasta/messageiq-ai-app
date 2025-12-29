@@ -103,40 +103,48 @@ export async function POST(req: Request) {
 
       const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
 
-      const prompt = `
-        Analyze the following message comprehensively and provide a structured JSON response.
-        Message: "${sanitizedText}"
+        const prompt = `
+          Analyze the following message comprehensively and provide a structured JSON response.
+          Message: "${sanitizedText}"
 
-        The response must be a valid JSON object with the following fields:
-        - tone: String (Polite, Neutral, or Aggressive)
-        - tone_confidence: Number (0-100, percentage confidence in the tone detection)
-        - sentiment_score: Number (-100 to 100, where -100 is most negative, 0 is neutral, 100 is most positive)
-        - sentiment_label: String (Very Negative, Negative, Slightly Negative, Neutral, Slightly Positive, Positive, Very Positive)
-        - emotional_risk: String (Low, Medium, or High)
-        - clarity_feedback: {
-            verdict: String (Clear or Unclear),
-            explanation: String (Short explanation in simple language)
-          }
-        - risk_warning: String (Possible misunderstanding or offensive risk, in a professional warning tone)
-        - risky_words: Array of Strings (words or phrases in the original message that could be problematic)
-        - keywords: Array of Strings (5-8 key phrases or important terms from the message)
-        - summary: String (A concise 1-2 sentence summary of the message)
-        - language: {
-            detected: String (detected language name, e.g., "English", "Spanish"),
-            code: String (ISO 639-1 code, e.g., "en", "es"),
-            confidence: Number (0-100)
-          }
-        - entities: Array of objects with structure { text: String, type: String } where type can be: PERSON, ORGANIZATION, LOCATION, DATE, TIME, MONEY, PRODUCT, EVENT, OTHER
-        - rewritten_versions: {
-            professional: String,
-            friendly: String,
-            neutral: String,
-            assertive: String,
-            empathetic: String
-          }
+          The response must be a valid JSON object with the following fields:
+          - tone: String (Polite, Neutral, or Aggressive)
+          - tone_confidence: Number (0-100, percentage confidence in the tone detection)
+          - sentiment_score: Number (-100 to 100, where -100 is most negative, 0 is neutral, 100 is most positive)
+          - sentiment_label: String (Very Negative, Negative, Slightly Negative, Neutral, Slightly Positive, Positive, Very Positive)
+          - emotional_risk: String (Low, Medium, or High)
+          - formality_level: String (Very Formal, Formal, Neutral, Informal, Very Informal)
+          - formality_score: Number (0-100, where 0 is very informal and 100 is very formal)
+          - readability: {
+              score: Number (0-100, Flesch Reading Ease score estimate),
+              grade_level: String (e.g., "5th Grade", "College", "Professional"),
+              description: String (e.g., "Very Easy to Read", "Fairly Difficult")
+            }
+          - clarity_feedback: {
+              verdict: String (Clear or Unclear),
+              explanation: String (Short explanation in simple language)
+            }
+          - risk_warning: String (Possible misunderstanding or offensive risk, in a professional warning tone)
+          - risky_words: Array of Strings (words or phrases in the original message that could be problematic)
+          - keywords: Array of Strings (5-8 key phrases or important terms from the message)
+          - summary: String (A concise 1-2 sentence summary of the message)
+          - language: {
+              detected: String (detected language name, e.g., "English", "Spanish"),
+              code: String (ISO 639-1 code, e.g., "en", "es"),
+              confidence: Number (0-100)
+            }
+          - entities: Array of objects with structure { text: String, type: String } where type can be: PERSON, ORGANIZATION, LOCATION, DATE, TIME, MONEY, PRODUCT, EVENT, OTHER
+          - writing_suggestions: Array of Strings (2-4 specific suggestions to improve the message)
+          - rewritten_versions: {
+              professional: String,
+              friendly: String,
+              neutral: String,
+              assertive: String,
+              empathetic: String
+            }
 
-        Ensure the JSON is strictly formatted and contains no additional text or markdown formatting.
-      `;
+          Ensure the JSON is strictly formatted and contains no additional text or markdown formatting.
+        `;
 
       const result = await model.generateContent(prompt);
       const response = await result.response;

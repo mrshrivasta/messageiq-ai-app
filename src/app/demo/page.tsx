@@ -24,7 +24,11 @@ import {
   AlertTriangle,
   Heart,
   Briefcase,
-  Smile
+  Smile,
+  BookOpen,
+  GraduationCap,
+  Lightbulb,
+  Type
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -44,6 +48,13 @@ interface AnalysisResult {
   sentiment_score: number;
   sentiment_label: string;
   emotional_risk: string;
+  formality_level: string;
+  formality_score: number;
+  readability: {
+    score: number;
+    grade_level: string;
+    description: string;
+  };
   clarity_feedback: {
     verdict: string;
     explanation: string;
@@ -58,6 +69,7 @@ interface AnalysisResult {
     confidence: number;
   };
   entities: Entity[];
+  writing_suggestions: string[];
   rewritten_versions: {
     professional: string;
     friendly: string;
@@ -332,21 +344,29 @@ Empathetic: ${result.rewritten_versions.empathetic}
                   maxLength={MAX_CHARS}
                 />
                 <div className="p-6 border-t border-slate-100 dark:border-zinc-800 flex justify-between items-center bg-slate-50/30 dark:bg-zinc-900/30 flex-wrap gap-4">
-                  <div className="flex items-center gap-4">
-                    <span className={`text-sm font-medium px-3 py-1 rounded-full ${text.length > MAX_CHARS * 0.9 ? 'bg-red-100 text-red-600 dark:bg-red-900/30' : 'bg-slate-100 dark:bg-zinc-800 text-slate-400'}`}>
-                      {text.length} / {MAX_CHARS}
-                    </span>
-                    {text.length > 0 && (
-                      <Button 
-                        variant="ghost" 
-                        size="sm" 
-                        onClick={() => { setText(""); setResult(null); setError(null); }}
-                        className="text-slate-400 hover:text-red-500"
-                      >
-                        Clear
-                      </Button>
-                    )}
-                  </div>
+                    <div className="flex items-center gap-4 flex-wrap">
+                      <span className={`text-sm font-medium px-3 py-1 rounded-full ${text.length > MAX_CHARS * 0.9 ? 'bg-red-100 text-red-600 dark:bg-red-900/30' : 'bg-slate-100 dark:bg-zinc-800 text-slate-400'}`}>
+                        {text.length} / {MAX_CHARS}
+                      </span>
+                      {text.length > 0 && (
+                        <>
+                          <span className="text-xs text-slate-400 px-2 py-1 bg-slate-100 dark:bg-zinc-800 rounded-full">
+                            {text.trim().split(/\s+/).filter(w => w).length} words
+                          </span>
+                          <span className="text-xs text-slate-400 px-2 py-1 bg-slate-100 dark:bg-zinc-800 rounded-full">
+                            {text.split(/[.!?]+/).filter(s => s.trim()).length} sentences
+                          </span>
+                          <Button 
+                            variant="ghost" 
+                            size="sm" 
+                            onClick={() => { setText(""); setResult(null); setError(null); }}
+                            className="text-slate-400 hover:text-red-500"
+                          >
+                            Clear
+                          </Button>
+                        </>
+                      )}
+                    </div>
                   <Button 
                     onClick={handleAnalyze} 
                     disabled={loading || text.length === 0}
@@ -544,10 +564,103 @@ Empathetic: ${result.rewritten_versions.empathetic}
                         <Progress value={result.language.confidence} className="h-1" />
                       </div>
                     </CardContent>
-                  </Card>
-                </div>
+                    </Card>
+                  </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Card className="border-slate-200 dark:border-zinc-800 shadow-sm rounded-3xl overflow-hidden hover:shadow-md transition-shadow">
+                      <CardHeader className="bg-slate-50/50 dark:bg-zinc-900/50 border-b border-slate-100 dark:border-zinc-800 py-4">
+                        <div className="flex items-center gap-2">
+                          <BookOpen className="w-4 h-4 text-emerald-600" />
+                          <CardTitle className="text-xs font-bold uppercase tracking-widest text-slate-500">Readability</CardTitle>
+                        </div>
+                      </CardHeader>
+                      <CardContent className="pt-6 space-y-4">
+                        <div className="text-center">
+                          <div className="text-4xl font-black text-emerald-600">
+                            {result.readability?.score || 0}
+                          </div>
+                          <div className="text-sm text-slate-500 mt-1">Flesch Score</div>
+                        </div>
+                        <div className="flex items-center justify-center gap-2">
+                          <GraduationCap className="w-4 h-4 text-slate-400" />
+                          <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                            {result.readability?.grade_level || "N/A"}
+                          </span>
+                        </div>
+                        <div className="text-center">
+                          <Badge variant="outline" className="text-xs">
+                            {result.readability?.description || "Analysis pending"}
+                          </Badge>
+                        </div>
+                        <Progress value={result.readability?.score || 0} className="h-2" />
+                      </CardContent>
+                    </Card>
+
+                    <Card className="border-slate-200 dark:border-zinc-800 shadow-sm rounded-3xl overflow-hidden hover:shadow-md transition-shadow">
+                      <CardHeader className="bg-slate-50/50 dark:bg-zinc-900/50 border-b border-slate-100 dark:border-zinc-800 py-4">
+                        <div className="flex items-center gap-2">
+                          <Type className="w-4 h-4 text-violet-600" />
+                          <CardTitle className="text-xs font-bold uppercase tracking-widest text-slate-500">Formality</CardTitle>
+                        </div>
+                      </CardHeader>
+                      <CardContent className="pt-6 space-y-4">
+                        <div className="text-center">
+                          <Badge className={`text-lg px-6 py-2 rounded-2xl border-none shadow-sm ${
+                            result.formality_level?.includes('Formal') ? 'bg-violet-100 text-violet-700 dark:bg-violet-900/30' :
+                            result.formality_level?.includes('Informal') ? 'bg-orange-100 text-orange-700 dark:bg-orange-900/30' :
+                            'bg-slate-100 text-slate-700 dark:bg-slate-900/30'
+                          }`}>
+                            {result.formality_level || "Neutral"}
+                          </Badge>
+                        </div>
+                        <div className="space-y-2">
+                          <div className="flex justify-between text-xs text-slate-500">
+                            <span>Informal</span>
+                            <span>Formal</span>
+                          </div>
+                          <div className="relative h-3 bg-slate-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+                            <div 
+                              className="absolute top-0 left-0 h-full bg-gradient-to-r from-orange-400 via-slate-400 to-violet-500 rounded-full"
+                              style={{ width: '100%' }}
+                            />
+                            <div 
+                              className="absolute top-1/2 -translate-y-1/2 w-4 h-4 bg-white dark:bg-zinc-900 border-2 border-violet-500 rounded-full shadow-md transition-all"
+                              style={{ left: `calc(${result.formality_score || 50}% - 8px)` }}
+                            />
+                          </div>
+                          <div className="text-center text-xs text-slate-500">
+                            Score: {result.formality_score || 50}/100
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {result.writing_suggestions && result.writing_suggestions.length > 0 && (
+                    <Card className="border-amber-200 dark:border-amber-900/50 shadow-sm rounded-3xl overflow-hidden bg-amber-50/50 dark:bg-amber-950/10">
+                      <CardHeader className="bg-amber-50 dark:bg-amber-950/20 border-b border-amber-100 dark:border-amber-900/30 py-4">
+                        <div className="flex items-center gap-2">
+                          <Lightbulb className="w-4 h-4 text-amber-600" />
+                          <CardTitle className="text-xs font-bold uppercase tracking-widest text-amber-600">Writing Suggestions</CardTitle>
+                        </div>
+                      </CardHeader>
+                      <CardContent className="p-6">
+                        <ul className="space-y-3">
+                          {result.writing_suggestions.map((suggestion, i) => (
+                            <li key={i} className="flex items-start gap-3">
+                              <div className="w-6 h-6 rounded-full bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center shrink-0 mt-0.5">
+                                <span className="text-xs font-bold text-amber-600">{i + 1}</span>
+                              </div>
+                              <p className="text-slate-700 dark:text-slate-300">{suggestion}</p>
+                            </li>
+                          ))}
+                        </ul>
+                      </CardContent>
+                    </Card>
+                  )}
+
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   <Card className="border-slate-200 dark:border-zinc-800 shadow-sm rounded-3xl overflow-hidden">
                     <CardHeader className="bg-slate-50/50 dark:bg-zinc-900/50 border-b border-slate-100 dark:border-zinc-800 py-4">
                       <div className="flex items-center gap-2">
