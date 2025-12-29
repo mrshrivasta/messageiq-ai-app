@@ -25,6 +25,7 @@ const footerLinks = {
     { href: "/community", label: "Community" },
   ],
   Developers: [
+    { href: "/developers", label: "Meet the Developer" },
     { href: "/api-info", label: "API Info" },
     { href: "/architecture", label: "Architecture" },
     { href: "/security", label: "Security" },
