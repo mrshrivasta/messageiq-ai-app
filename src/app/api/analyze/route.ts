@@ -61,89 +61,93 @@ function validateInput(text: unknown): { valid: boolean; error?: string } {
 }
 
 export async function POST(req: Request) {
-  try {
-    const headersList = await headers();
-    const clientIP = getClientIP(headersList);
+    try {
+      const headersList = await headers();
+      const clientIP = getClientIP(headersList);
 
-    const rateLimit = checkRateLimit(clientIP);
-    if (!rateLimit.allowed) {
-      return NextResponse.json(
-        { error: "Rate limit exceeded. Please try again later." },
-        { 
-          status: 429,
-          headers: {
-            "X-RateLimit-Limit": MAX_REQUESTS_PER_WINDOW.toString(),
-            "X-RateLimit-Remaining": "0",
-            "X-RateLimit-Reset": Math.ceil(rateLimit.resetIn / 1000).toString(),
-            "Retry-After": Math.ceil(rateLimit.resetIn / 1000).toString(),
+      const rateLimit = checkRateLimit(clientIP);
+      if (!rateLimit.allowed) {
+        return NextResponse.json(
+          { error: "Rate limit exceeded. Please try again later." },
+          { 
+            status: 429,
+            headers: {
+              "X-RateLimit-Limit": MAX_REQUESTS_PER_WINDOW.toString(),
+              "X-RateLimit-Remaining": "0",
+              "X-RateLimit-Reset": Math.ceil(rateLimit.resetIn / 1000).toString(),
+              "Retry-After": Math.ceil(rateLimit.resetIn / 1000).toString(),
+            }
           }
+        );
+      }
+
+      let body;
+      try {
+        body = await req.json();
+      } catch {
+        return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
+      }
+
+      const { text } = body;
+
+      const validation = validateInput(text);
+      if (!validation.valid) {
+        return NextResponse.json({ error: validation.error }, { status: 400 });
+      }
+
+      const sanitizedText = sanitizeInput(text);
+
+      if (!process.env.GOOGLE_GEMINI_API_KEY) {
+        return NextResponse.json({ error: "API key not configured" }, { status: 500 });
+      }
+
+      const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
+
+      const prompt = `
+        Analyze the following message and provide a structured JSON response.
+        Message: "${sanitizedText}"
+
+        The response must be a valid JSON object with the following fields:
+        - tone: String (Polite, Neutral, or Aggressive)
+        - emotional_risk: String (Low, Medium, or High)
+        - clarity_feedback: {
+            verdict: String (Clear or Unclear),
+            explanation: String (Short explanation in simple language)
+          }
+        - risk_warning: String (Possible misunderstanding or offensive risk, in a professional warning tone)
+        - rewritten_versions: {
+            professional: String,
+            friendly: String,
+            neutral: String
+          }
+
+        Ensure the JSON is strictly formatted and contains no additional text or markdown formatting.
+      `;
+
+      const result = await model.generateContent(prompt);
+      const response = await result.response;
+      const responseText = response.text();
+      
+      const jsonMatch = responseText.match(/\{[\s\S]*\}/);
+      const cleanJson = jsonMatch ? jsonMatch[0] : responseText;
+      
+      const analysis = JSON.parse(cleanJson);
+
+      return NextResponse.json(analysis, {
+        headers: {
+          "X-RateLimit-Limit": MAX_REQUESTS_PER_WINDOW.toString(),
+          "X-RateLimit-Remaining": rateLimit.remaining.toString(),
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "X-XSS-Protection": "1; mode=block",
         }
+      });
+    } catch (error) {
+      console.error("Analysis Error:", error);
+      const errorMessage = error instanceof Error ? error.message : "Unknown error";
+      return NextResponse.json(
+        { error: `Failed to analyze: ${errorMessage}` },
+        { status: 500 }
       );
     }
-
-    let body;
-    try {
-      body = await req.json();
-    } catch {
-      return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
-    }
-
-    const { text } = body;
-
-    const validation = validateInput(text);
-    if (!validation.valid) {
-      return NextResponse.json({ error: validation.error }, { status: 400 });
-    }
-
-    const sanitizedText = sanitizeInput(text);
-
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
-
-    const prompt = `
-      Analyze the following message and provide a structured JSON response.
-      Message: "${sanitizedText}"
-
-      The response must be a valid JSON object with the following fields:
-      - tone: String (Polite, Neutral, or Aggressive)
-      - emotional_risk: String (Low, Medium, or High)
-      - clarity_feedback: {
-          verdict: String (Clear or Unclear),
-          explanation: String (Short explanation in simple language)
-        }
-      - risk_warning: String (Possible misunderstanding or offensive risk, in a professional warning tone)
-      - rewritten_versions: {
-          professional: String,
-          friendly: String,
-          neutral: String
-        }
-
-      Ensure the JSON is strictly formatted and contains no additional text or markdown formatting.
-    `;
-
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const responseText = response.text();
-    
-    // Extract JSON from response (sometimes Gemini adds markdown code blocks)
-    const jsonMatch = responseText.match(/\{[\s\S]*\}/);
-    const cleanJson = jsonMatch ? jsonMatch[0] : responseText;
-    
-    const analysis = JSON.parse(cleanJson);
-
-    return NextResponse.json(analysis, {
-      headers: {
-        "X-RateLimit-Limit": MAX_REQUESTS_PER_WINDOW.toString(),
-        "X-RateLimit-Remaining": rateLimit.remaining.toString(),
-        "X-Content-Type-Options": "nosniff",
-        "X-Frame-Options": "DENY",
-        "X-XSS-Protection": "1; mode=block",
-      }
-    });
-  } catch (error) {
-    console.error("Analysis Error:", error instanceof Error ? error.message : "Unknown error");
-    return NextResponse.json(
-      { error: "Failed to analyze message. Please try again." },
-      { status: 500 }
-    );
-  }
 }
