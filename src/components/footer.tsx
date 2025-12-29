@@ -75,9 +75,20 @@ export function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-slate-200 dark:border-zinc-800">
-          <p className="text-center text-sm text-slate-500 dark:text-slate-400">
-            © {new Date().getFullYear()} MessageIQ AI. All rights reserved.
-          </p>
+          <div className="flex flex-col items-center gap-2">
+            <p className="text-sm text-slate-500 dark:text-slate-400">
+              © {new Date().getFullYear()} MessageIQ AI. All rights reserved.
+            </p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">
+              Developed by{" "}
+              <Link
+                href="/developers"
+                className="text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 font-medium"
+              >
+                Karanam Shrivasta
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </footer>
