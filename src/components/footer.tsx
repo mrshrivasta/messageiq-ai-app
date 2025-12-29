@@ -3,10 +3,9 @@ import { Zap } from "lucide-react";
 
 const footerLinks = {
   Product: [
-    { href: "/app", label: "App" },
+    { href: "/demo", label: "Demo" },
     { href: "/features", label: "Features" },
     { href: "/how-it-works", label: "How It Works" },
-    { href: "/demo", label: "Demo" },
     { href: "/use-cases", label: "Use Cases" },
     { href: "/examples", label: "Examples" },
   ],
@@ -35,6 +34,8 @@ const footerLinks = {
     { href: "/terms", label: "Terms of Service" },
     { href: "/disclaimer", label: "Disclaimer" },
     { href: "/data-usage", label: "Data Usage" },
+    { href: "/responsible-ai", label: "Responsible AI" },
+    { href: "/accessibility", label: "Accessibility" },
   ],
 };
 
