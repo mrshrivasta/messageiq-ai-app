@@ -2,6 +2,7 @@ import { GoogleGenerativeAI } from "@google/generative-ai";
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { findQuickTransform, getTransformationExamples } from "@/lib/message-transformations";
+import { getManualTrainingPrompt } from "@/lib/manual-training";
 
 const genAI = new GoogleGenerativeAI(process.env.GOOGLE_GEMINI_API_KEY || "");
 
@@ -106,11 +107,15 @@ export async function POST(req: Request) {
 
         const quickTransform = findQuickTransform(sanitizedText);
         const trainingExamples = getTransformationExamples();
+        const manualTraining = getManualTrainingPrompt();
 
         const prompt = `
           You are a professional message analyzer trained on thousands of casual-to-professional message transformations.
           
-          Here are examples of how casual messages should be transformed to professional ones:
+          Here are some specific training examples you must follow:
+          ${manualTraining}
+
+          Here are more general examples of how casual messages should be transformed to professional ones:
           ${trainingExamples}
 
           Now analyze the following message comprehensively and provide a structured JSON response.
