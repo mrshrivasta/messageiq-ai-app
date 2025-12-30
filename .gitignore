@@ -3,3 +3,4 @@ test-key.ps1
 .env
 .env.local
 .env.*
+node_modules
